@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Айыл-Тех (AyilTech) — Цифровая платформа спецтехники Кыргызстана</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" onclick="switchTab('catalog')">
+        <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#eab308"/>
+            </linearGradient>
+            <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#16a34a"/>
+              <stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" rx="26" fill="#ffffff"/>
+          <path d="M 28 52 A 34 34 0 0 1 92 48" fill="none" stroke="url(#sunGrad)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 18 64 L 40 34 L 54 50 L 68 30 L 94 64" fill="none" stroke="#064e3b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="#064e3b">
+            <rect x="46" y="46" width="24" height="22" rx="4"/>
+            <rect x="50" y="50" width="14" height="10" rx="2" fill="#ecfdf5"/>
+            <rect x="68" y="54" width="22" height="14" rx="3"/>
+            <rect x="78" y="42" width="4" height="13" rx="1.5"/>
+            <circle cx="52" cy="72" r="11" fill="#064e3b" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="52" cy="72" r="4" fill="#22c55e"/>
+            <circle cx="82" cy="75" r="8" fill="#064e3b" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="82" cy="75" r="3" fill="#22c55e"/>
+          </g>
+          <path d="M 12 86 Q 55 72 108 88 Q 62 84 12 94 Z" fill="url(#fieldGrad)"/>
+          <path d="M 22 98 Q 65 86 102 98 Q 65 95 22 103 Z" fill="#16a34a"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Айыл-<span class="accent">Тех</span></span>
+          <span class="brand-sub" data-i18n="brandSub">AGRO &amp; SOS 365</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-tab="catalog" onclick="switchTab('catalog')">
+          <i class="fa-solid fa-tractor"></i> <span data-i18n="navCatalog">Каталог техники</span>
+        </button>
+        <button class="nav-btn" data-tab="map" onclick="switchTab('map')">
+          <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="navMap">Живая карта GPS</span>
+          <span class="badge-new">LIVE</span>
+        </button>
+        <button class="nav-btn" data-tab="driver" onclick="switchTab('driver')">
+          <i class="fa-solid fa-id-card"></i> <span data-i18n="navDriver">Кабинет водителя</span>
+        </button>
+        <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')">
+          <i class="fa-solid fa-chart-line"></i> <span data-i18n="navAdmin">Аналитика / ГСМ</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="sos-header-btn" onclick="openSosModal()">
+          <i class="fa-solid fa-triangle-exclamation"></i> <span>SOS 24/7</span>
+        </button>
+
+        <div class="lang-switch">
+          <button id="langRu" class="lang-btn active" onclick="setLanguage('ru')">RU</button>
+          <button id="langKg" class="lang-btn" onclick="setLanguage('kg')">KG</button>
+        </div>
+
+        <button class="btn-auth" onclick="openAuthModal()">
+          <i class="fa-regular fa-user"></i> <span id="currentUserLabel" data-i18n="navLogin">Вход / Регистрация</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ БАННЕР -->
+  <section class="hero" id="top">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-location-dot"></i> Иссык-Кульская область и весь Кыргызстан • Круглый год
+      </div>
+      <h1 data-i18n="heroTitle">Спецтехника для сельского хозяйства и экстренной помощи на дорогах</h1>
+      <p data-i18n="heroDesc">
+        Единая цифровая платформа «Айыл-Тех»: 14+ единиц проверенной техники в сёлах Иссык-Куля, живая GPS-карта с расчётом расстояния до вас, прямой переход в WhatsApp и вызов помощи (SOS) 24/7.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="scrollToCatalog('all')">
+          <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btnFindTech">Смотреть всю технику</span>
+        </button>
+        <button class="btn btn-outline-light btn-lg" onclick="switchTab('map')">
+          <i class="fa-solid fa-map-location-dot"></i> <span>Открыть карту GPS</span>
+        </button>
+        <button class="btn btn-sos btn-lg" onclick="openSosModal()">
+          <i class="fa-solid fa-truck-monster"></i> <span data-i18n="btnSosHelp">Экстренный вызов (SOS)</span>
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="heroTechCount">14 ед.</strong>
+          <span data-i18n="statTech">Реальной техники на линии</span>
+        </div>
+        <div class="stat-pill">
+          <strong>15 мин</strong>
+          <span data-i18n="statTime">Средний выезд на SOS</span>
+        </div>
+        <div class="stat-pill">
+          <strong>4.9 ★</strong>
+          <span data-i18n="statRating">Проверенные водители</span>
+        </div>
+        <div class="stat-pill">
+          <strong>0%</strong>
+          <span data-i18n="statFee">Прямая связь по WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container main-wrapper">
+
+    <!-- ПАНЕЛЬ ГЕОФИЛЬТРА -->
+    <section class="filter-card">
+      <div class="filter-top-row">
+        <div class="season-tabs">
+          <button class="season-btn active" data-season="all" onclick="filterBySeason('all', this)">
+            <i class="fa-solid fa-layer-group"></i> <span data-i18n="seasonAll">Все услуги</span>
+          </button>
+          <button class="season-btn" data-season="summer" onclick="filterBySeason('summer', this)">
+            <i class="fa-solid fa-sun"></i> <span data-i18n="seasonSummer">Лето: Полевые работы (сом/га)</span>
+          </button>
+          <button class="season-btn season-winter" data-season="winter" onclick="filterBySeason('winter', this)">
+            <i class="fa-solid fa-snowflake"></i> <span data-i18n="seasonWinter">Зима / SOS: Снег и буксировка (сом/час)</span>
+          </button>
+        </div>
+
+        <button class="btn-fav-filter" id="favFilterBtn" onclick="toggleFavoritesOnly()">
+          <i class="fa-solid fa-heart"></i> <span data-i18n="btnFavorites">Избранное</span> (<span id="favCount">0</span>)
+        </button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="form-group">
+          <label><i class="fa-solid fa-map-pin"></i> <span data-i18n="lblDistrict">Район Иссык-Кульской обл.</span></label>
+          <select id="districtSelect" onchange="applyFilters()">
+            <option value="all" selected>Все районы области (Весь Иссык-Куль)</option>
+            <option value="tup">Тюпский район (Түп району)</option>
+            <option value="issyk-kul-r">Иссык-Кульский район</option>
+            <option value="ak-suu">Ак-Суйский район</option>
+            <option value="jeti-oguz">Джети-Огузский район</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-house-chimney"></i> <span data-i18n="lblVillage">Село / Город</span></label>
+          <select id="villageSelect" onchange="applyFilters()">
+            <option value="all">Все сёла и города</option>
+            <option value="Тюп">с. Тюп</option>
+            <option value="Бостери">с. Бостери</option>
+            <option value="Корумду">с. Корумду</option>
+            <option value="Ананьево">с. Ананьево</option>
+            <option value="Чолпон-Ата">г. Чолпон-Ата</option>
+            <option value="Каракол">г. Каракол</option>
+            <option value="Кызыл-Суу">с. Кызыл-Суу</option>
+            <option value="Барскоон">с. Барскоон</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-gears"></i> <span data-i18n="lblCategory">Категория техники</span></label>
+          <select id="categorySelect" onchange="applyFilters()">
+            <option value="all">Вся спецтехника (14 ед.)</option>
+            <option value="tractor">Тракторы (МТЗ-82, John Deere, Lovol, К-700)</option>
+            <option value="truck">Грузовики и самосвалы (КАМАЗ, HOWO, ЗИЛ)</option>
+            <option value="loader">Экскаваторы и погрузчики (JCB, Ковш)</option>
+            <option value="harvester">Комбайны и кормозаготовка (Claas, Нива)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-search"></i> <span data-i18n="lblSearch">Поиск по марке / работе</span></label>
+          <input type="text" id="searchInput" placeholder="МТЗ, КАМАЗ, JCB, вспашка, снег..." oninput="applyFilters()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 1: КАТАЛОГ СПЕЦТЕХНИКИ -->
+    <section id="tab-catalog" class="tab-section active">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="catalogHeading">Каталог спецтехники по сёлам</h2>
+          <p class="muted-text" id="catalogSubtitle">Загрузка списка техники...</p>
+        </div>
+        <div class="sort-box">
+          <label for="sortSelect">Сортировка:</label>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="distance">По расстоянию (ближайшие к вам)</option>
+            <option value="rating">По рейтингу (сначала 5.0 ★)</option>
+            <option value="priceAsc">Сначала дешевле</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="machinery-grid" id="machineryGrid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ИНТЕРАКТИВНАЯ КАРТА LEAFLET -->
+    <section id="tab-map" class="tab-section">
+      <div class="section-header">
+        <div>
+          <h2>Живая интерактивная карта спецтехники (GPS • Иссык-Куль)</h2>
+          <p class="muted-text">Приближайте карту колёсиком мыши, переключайте слои (Схема / Спутник) и нажимайте на маркеры тракторов и грузовиков</p>
+        </div>
+        <div class="map-controls-bar">
+          <button class="btn btn-secondary" onclick="locateUserOnMap()">
+            <i class="fa-solid fa-crosshairs"></i> Моё местоположение (GPS)
+          </button>
+          <button class="btn btn-primary" onclick="fitAllMarkers()">
+            <i class="fa-solid fa-expand"></i> Показать всю технику
+          </button>
+        </div>
+      </div>
+
+      <div class="map-legend-bar">
+        <span class="legend-item"><i class="dot green"></i> Свободен (готов к выезду)</span>
+        <span class="legend-item"><i class="dot amber"></i> На заказе</span>
+        <span class="legend-item"><i class="dot blue"></i> Ваша геопозиция</span>
+      </div>
+
+      <div class="map-layout">
+        <div id="leafletMap" class="leaflet-map-box"></div>
+        <aside class="map-sidebar" id="mapSidebarCard">
+          <div class="empty-map-hint">
+            <i class="fa-solid fa-map-pin"></i>
+            <h3>Нажмите на маркер на карте</h3>
+            <p>На карте отмечены все 14 единиц спецтехники в сёлах Тюп, Бостери, Корумду, Ананьево, Чолпон-Ата, Каракол, Кызыл-Суу и Барскоон.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ЛИЧНЫЙ КАБИНЕТ ВЛАДЕЛЬЦА ТЕХНИКИ -->
+    <section id="tab-driver" class="tab-section">
+      <div class="driver-dashboard">
+        <div class="driver-header-card">
+          <div class="driver-profile-info">
+            <div class="driver-avatar">ИБ</div>
+            <div>
+              <h2>Иманкулов Бекзод</h2>
+              <p><i class="fa-solid fa-location-dot"></i> с. Бостери, Тюпский район • <span class="star-gold">★ 4.9</span> (114 отзывов)</p>
+              <span class="tech-tag">МТЗ-82.1 Беларус • Госномер: 09 KG 452 ABC</span>
+            </div>
+          </div>
+
+          <div class="status-toggle-box">
+            <span id="driverStatusText" class="status-badge free">СВОБОДЕН К ЗАКАЗАМ</span>
+            <label class="switch">
+              <input type="checkbox" id="driverStatusSwitch" checked onchange="toggleDriverStatus()" />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="driver-grid">
+          <div class="panel-box">
+            <h3><i class="fa-solid fa-bell"></i> Входящие заявки фермеров и SOS</h3>
+            <div id="incomingOrdersList" class="orders-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <h3><i class="fa-solid fa-gas-pump"></i> Учёт расхода ГСМ и расчёт чистой прибыли</h3>
+            <p class="muted-text">Фиксируйте заправку дизельного топлива (сом/литр) для автоматического расчёта чистой выручки за смену:</p>
+
+            <div class="gsm-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Выручка за смену (сом)</label>
+                  <input type="number" id="gsmRevenueInput" value="12500" oninput="calcGsmProfit()" />
+                </div>
+                <div class="form-group">
+                  <label>Расход дизеля (литров)</label>
+                  <input type="number" id="gsmLitersInput" value="35" oninput="calcGsmProfit()" />
+                </div>
+                <div class="form-group">
+                  <label>Цена ДТ (сом/л)</label>
+                  <input type="number" id="gsmPriceInput" value="72" oninput="calcGsmProfit()" />
+                </div>
+              </div>
+
+              <div class="gsm-summary-cards">
+                <div class="gsm-stat">
+                  <span>Затраты на ГСМ</span>
+                  <strong class="text-danger" id="gsmCostDisplay">2 520 сом</strong>
+                </div>
+                <div class="gsm-stat highlight">
+                  <span>Чистая прибыль</span>
+                  <strong class="text-success" id="gsmNetDisplay">9 980 сом</strong>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-100" onclick="saveGsmLog()">
+                <i class="fa-solid fa-floppy-disk"></i> Сохранить смену в базу данных
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ВЕБ-ПАНЕЛЬ АДМИНИСТРАТОРА И АНАЛИТИКА -->
+    <section id="tab-admin" class="tab-section">
+      <div class="section-header">
+        <div>
+          <h2>Веб-панель администратора района и автопарка</h2>
+          <p class="muted-text">Мониторинг заявок по Иссык-Кульской области, контроль расхода ГСМ и экспорт отчётов в Excel (CSV)</p>
+        </div>
+        <button class="btn btn-primary" onclick="exportReportCSV()">
+          <i class="fa-solid fa-file-excel"></i> Выгрузить отчёт в Excel (.CSV)
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon green"><i class="fa-solid fa-check-double"></i></div>
+          <div>
+            <span>Выполнено заказов (месяц)</span>
+            <strong id="kpiTotalOrders">142</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon blue"><i class="fa-solid fa-coins"></i></div>
+          <div>
+            <span>Оборот техники в районе</span>
+            <strong id="kpiTurnover">486 500 сом</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber"><i class="fa-solid fa-gas-pump"></i></div>
+          <div>
+            <span>Общий расход дизеля (ГСМ)</span>
+            <strong id="kpiFuel">1 480 л</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon red"><i class="fa-solid fa-truck-medical"></i></div>
+          <div>
+            <span>Экстренных выездов SOS</span>
+            <strong id="kpiSos">29</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box table-responsive">
+        <h3>Журнал заказов и расхода ГСМ (СУБД PostgreSQL / Реестр)</h3>
+        <table class="data-table" id="adminTable">
+          <thead>
+            <tr>
+              <th>№ Заказа</th>
+              <th>Дата</th>
+              <th>Село / Локация</th>
+              <th>Техника и водитель</th>
+              <th>Вид работ</th>
+              <th>Объём</th>
+              <th>Сумма (сом)</th>
+              <th>ГСМ (л)</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Айыл-Тех (AyilTech)</strong> — Информационная система и мобильное приложение для заказа и учёта спецтехники в сельском хозяйстве Кыргызстана.
+      </div>
+      <div class="footer-meta">
+        <span>Иссык-Кульская область • Тюпский район</span>
+        <span>•</span>
+        <span>2026 © Все права защищены</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО 1: ОФОРМЛЕНИЕ ЗАКАЗА -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('orderModal')">&times;</button>
+      <div class="modal-header-tech" id="orderModalHeader"></div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Тип работ</label>
+            <select id="orderWorkType" onchange="recalcOrderTotal()">
+              <option value="field">Полевые работы (вспашка, сенокос, уборка)</option>
+              <option value="snow">Расчистка снега / вывоз удобрений</option>
+              <option value="sos">Экстренный SOS (буксировка из снега/грязи)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="orderVolumeLabel">Объём работ (гектаров / часов)</label>
+            <input type="number" id="orderVolume" value="3" min="1" max="500" oninput="recalcOrderTotal()" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" id="orderClientName" placeholder="Например: Азамат" />
+          </div>
+          <div class="form-group">
+            <label>Село / ориентир на трассе</label>
+            <input type="text" id="orderLocation" placeholder="с. Тюп, поле у реки / трасса" />
+          </div>
+        </div>
+
+        <div class="order-total-box">
+          <span>Предварительный авторасчёт стоимости:</span>
+          <strong id="orderTotalPrice">7 500 сом</strong>
+        </div>
+
+        <div class="modal-actions-grid">
+          <button class="btn btn-primary" onclick="submitOrder()">
+            <i class="fa-solid fa-check"></i> Оформить заявку в системе
+          </button>
+          <a id="whatsappDirectLink" href="#" target="_blank" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО 2: ОТЗЫВЫ -->
+  <div class="modal-backdrop" id="reviewsModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('reviewsModal')">&times;</button>
+      <h3 id="reviewsModalTitle">Отзывы о водителе</h3>
+      <div id="reviewsList" class="reviews-list"></div>
+
+      <form class="add-review-form" onsubmit="submitReview(event)">
+        <h4>Оставить честный отзыв (1–5 ★)</h4>
+        <div class="form-row">
+          <input type="text" id="revAuthor" placeholder="Ваше имя (например: Нурлан)" required />
+          <select id="revStars">
+            <option value="5">★★★★★ (5.0 — Отлично, вовремя)</option>
+            <option value="4">★★★★☆ (4.0 — Хорошо)</option>
+            <option value="3">★★★☆☆ (3.0 — Нормально)</option>
+            <option value="2">★★☆☆☆ (2.0 — Опоздал)</option>
+            <option value="1">★☆☆☆☆ (1.0 — Халтура)</option>
+          </select>
+        </div>
+        <textarea id="revText" rows="2" placeholder="Напишите, как водитель выполнил работу..." required></textarea>
+        <button type="submit" class="btn btn-primary w-100">Опубликовать отзыв и обновить рейтинг</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО 3: ЭКСТРЕННЫЙ ВЫЗОВ SOS -->
+  <div class="modal-backdrop" id="sosModal">
+    <div class="modal-card modal-sos">
+      <button class="modal-close" onclick="closeModal('sosModal')">&times;</button>
+      <div class="sos-banner">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          <h3>Экстренный вызов техники (SOS 24/7)</h3>
+          <p>Застряли в сугробе, грязи, песке у озера или упало дерево на дорогу? Ближайший трактор или грузовик выедет на буксировку!</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Что случилось?</label>
+        <select id="sosReason">
+          <option value="Застрял в снегу / сугробе">Застрял в снегу / сугробе на трассе</option>
+          <option value="Застрял в грязи / на грунтовой дороге">Машина завязла в грязи после дождя</option>
+          <option value="Застрял в песке на берегу озера">Застрял в песке у озера Иссык-Куль</option>
+          <option value="Поломка / нужна буксировка">Поломка авто вдалеке от села / буксировка</option>
+          <option value="Упало дерево / расчистка завала">Дерево или завал перекрыли проезд</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ближайшее село / участок трассы</label>
+          <input type="text" id="sosPlace" value="Тюпский район, трасса на Каракол" />
+        </div>
+        <div class="form-group">
+          <label>Ваш телефон для связи</label>
+          <input type="tel" id="sosPhone" placeholder="+996 700 000 000" />
+        </div>
+      </div>
+
+      <div class="sos-nearest-box" id="sosNearestDriver"></div>
+
+      <button class="btn btn-sos w-100 btn-lg" onclick="dispatchSosAlert()">
+        <i class="fa-solid fa-bell"></i> Отправить SOS-сигнал ближайшим водителям
+      </button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО 4: РЕГИСТРАЦИЯ -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      <h3>Регистрация в системе «Айыл-Тех»</h3>
+
+      <div class="role-switcher">
+        <button class="role-btn active" id="roleClientBtn" onclick="switchAuthRole('client')">
+          <i class="fa-solid fa-seedling"></i> Я клиент (Фермер / Житель)
+        </button>
+        <button class="role-btn" id="roleOwnerBtn" onclick="switchAuthRole('owner')">
+          <i class="fa-solid fa-tractor"></i> Я владелец техники (Водитель)
+        </button>
+      </div>
+
+      <form onsubmit="handleRegistration(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>ФИО</label>
+            <input type="text" id="regName" placeholder="Сартбаев Жаныбек" required />
+          </div>
+          <div class="form-group">
+            <label>Номер телефона (WhatsApp)</label>
+            <input type="tel" id="regPhone" placeholder="+996 555 123 456" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Район</label>
+            <select id="regDistrict">
+              <option value="Тюпский район">Тюпский район</option>
+              <option value="Иссык-Кульский район">Иссык-Кульский район</option>
+              <option value="Ак-Суйский район">Ак-Суйский район</option>
+              <option value="Джети-Огузский район">Джети-Огузский район</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Село (Айыл)</label>
+            <input type="text" id="regVillage" placeholder="с. Тюп" required />
+          </div>
+        </div>
+
+        <div id="ownerExtraFields" style="display: none;">
+          <hr class="divider" />
+          <h4>Данные спецтехники и тарифы</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Категория</label>
+              <select id="regCategory">
+                <option value="tractor">Трактор</option>
+                <option value="truck">Грузовик / Самосвал</option>
+                <option value="loader">Погрузчик / Экскаватор</option>
+                <option value="harvester">Комбайн / Пресс-подборщик</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Марка и модель</label>
+              <input type="text" id="regModel" placeholder="Например: МТЗ-82 Беларус" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Госномер</label>
+              <input type="text" id="regPlate" placeholder="09 KG 777 AAA" />
+            </div>
+            <div class="form-group">
+              <label>Тариф (сом/га или сом/час)</label>
+              <input type="number" id="regPrice" placeholder="2500" />
+            </div>
+            <div class="form-group">
+              <label>Единица измерения</label>
+              <select id="regUnit">
+                <option value="сом/га">сом/га (Поле)</option>
+                <option value="сом/час">сом/час (Зима/SOS)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">
+          <i class="fa-solid fa-user-check"></i> Зарегистрироваться и войти
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
